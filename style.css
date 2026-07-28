@@ -1,0 +1,9 @@
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-align: center;
+    
+    /* Nova abordagem: cor sólida moderna com sombra em neon */
+    color: var(--accent-blue);
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5), 0 0 20px rgba(157, 78, 221, 0.3);
+}

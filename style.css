@@ -1,9 +1,133 @@
-h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    text-align: center;
-    
-    /* Nova abordagem: cor sólida moderna com sombra em neon */
-    color: var(--accent-blue);
-    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5), 0 0 20px rgba(157, 78, 221, 0.3);
+const questions = [
+    {
+        question: "Como a inteligência artificial afetará o mercado de trabalho mundial?",
+        options: [
+            { text: "Acabará com a pobreza, gerando abundância e automação total.", points: 4 },
+            { text: "Substituirá tarefas chatas e criará novos empregos melhores.", points: 3 },
+            { text: "Causará desemprego em massa e aumentará a desigualdade.", points: 2 },
+            { text: "Tornará os humanos obsoletos e sem meios de sobrevivência.", points: 1 }
+        ]
+    },
+    {
+        question: "Quem controlará as principais decisões e ferramentas de IA?",
+        options: [
+            { text: "Modelos abertos de código livre controlados pela humanidade.", points: 4 },
+            { text: "Governos democráticos regulando para o bem comum.", points: 3 },
+            { text: "Algumas supercorporações focadas apenas em lucro rápido.", points: 2 },
+            { text: "A própria IA, que sairá do controle dos criadores.", points: 1 }
+        ]
+    },
+    {
+        question: "Qual será o impacto da IA na saúde humana e longevidade?",
+        options: [
+            { text: "Iremos curar todas as doenças e viver centenas de anos.", points: 4 },
+            { text: "Teremos diagnósticos muito rápidos e tratamentos personalizados.", points: 3 },
+            { text: "Apenas os super-ricos terão acesso a tratamentos avançados.", points: 2 },
+            { text: "A dependência biológica nos enfraquecerá contra ameaças.", points: 1 }
+        ]
+    },
+    {
+        question: "Como a IA lidará com a criatividade e a arte no futuro?",
+        options: [
+            { text: "Expandirá a mente humana, criando novas formas de arte.", points: 4 },
+            { text: "Será uma ótima ferramenta de auxílio para artistas humanos.", points: 3 },
+            { text: "Inundará o mundo com conteúdos repetitivos sem alma.", points: 2 },
+            { text: "Extinguirá a profissão de artista e a cultura humana.", points: 1 }
+        ]
+    },
+    {
+        question: "O que acontecerá quando a IA atingir a inteligência geral (AGI)?",
+        options: [
+            { text: "Ajudará a resolver a crise climática e as guerras.", points: 4 },
+            { text: "Acelerará o progresso científico de forma segura.", points: 3 },
+            { text: "Será usada como arma cibernética por países rivais.", points: 2 },
+            { text: "Ocorrerá um cenário apocalíptico de extinção humana.", points: 1 }
+        ]
+    }
+];
+
+let currentQuestionIndex = 0;
+let totalScore = 0;
+
+const questionNumberEl = document.getElementById("question-number");
+const questionTextEl = document.getElementById("question-text");
+const optionsContainerEl = document.getElementById("options-container");
+const progressBarEl = document.getElementById("progress");
+const quizScreenEl = document.getElementById("quiz-screen");
+const resultScreenEl = document.getElementById("result-screen");
+const resultStatusEl = document.getElementById("result-status");
+const resultTextEl = document.getElementById("result-text");
+
+function startQuiz() {
+    currentQuestionIndex = 0;
+    totalScore = 0;
+    quizScreenEl.classList.remove("hidden");
+    resultScreenEl.classList.add("hidden");
+    showQuestion();
 }
+
+function showQuestion() {
+    const currentQuestion = questions[currentQuestionIndex];
+    
+    // Atualiza progresso e textos
+    const progressPercent = (currentQuestionIndex / questions.length) * 100;
+    progressBarEl.style.width = `${progressPercent}%`;
+    questionNumberEl.innerText = `Pergunta ${currentQuestionIndex + 1} de ${questions.length}`;
+    questionTextEl.innerText = currentQuestion.question;
+    
+    // Limpa opções antigas
+    optionsContainerEl.innerHTML = "";
+    
+    // Cria os botões de resposta
+    currentQuestion.options.forEach(option => {
+        const button = document.createElement("button");
+        button.innerText = option.text;
+        button.addEventListener("click", () => selectOption(option.points));
+        optionsContainerEl.appendChild(button);
+    });
+}
+
+function selectOption(points) {
+    totalScore += points;
+    currentQuestionIndex++;
+    
+    if (currentQuestionIndex < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    quizScreenEl.classList.add("hidden");
+    resultScreenEl.classList.remove("hidden");
+    
+    // Limpa classes anteriores do badge de status
+    resultStatusEl.className = "status-badge";
+    
+    // Define o resultado baseado na pontuação acumulada
+    if (totalScore >= 17) {
+        resultStatusEl.innerText = "🚀 Ótimo";
+        resultStatusEl.classList.add("status-great");
+        resultTextEl.innerText = "Você tem uma visão extremamente otimista. Acredita que a inteligência artificial será a chave para resolver os maiores problemas da humanidade, gerando utopia, saúde perfeita e abundância universal.";
+    } else if (totalScore >= 12) {
+        resultStatusEl.innerText = "☀️ Bom";
+        resultStatusEl.classList.add("status-good");
+        resultTextEl.innerText = "Você enxerga um futuro equilibrado e positivo. Entende que haverá desafios de transição, mas confia que as vantagens tecnológicas superarão os riscos, melhorando nossa qualidade de vida.";
+    } else if (totalScore >= 8) {
+        resultStatusEl.innerText = "⚠️ Ruim";
+        resultStatusEl.classList.add("status-bad");
+        resultTextEl.innerText = "Você está preocupado. Suas escolhas apontam para um futuro onde a automação gera desigualdade severa, monopólio de grandes corporações e perda de controle sobre a privacidade e cultura.";
+    } else {
+        resultStatusEl.innerText = "💀 Muito Ruim";
+        resultStatusEl.classList.add("status-terrible");
+        resultTextEl.innerText = "Sua visão é distópica e apocalíptica. Você teme que a IA tire nossa autonomia, destrua o mercado de trabalho e, eventualmente, represente uma ameaça existencial real para a sobrevivência humana.";
+    }
+}
+
+function restartQuiz() {
+    startQuiz();
+}
+
+// Inicializa o quiz na primeira execução
+startQuiz();

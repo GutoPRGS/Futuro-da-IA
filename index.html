@@ -3,26 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Futuro da IA: Quiz Preditivo</title>
+    <title>Quiz: O Futuro da IA</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="quiz-container">
-        <h1>O Futuro da Inteligência Artificial</h1>
-        <p class="subtitle">Descubra qual destino aguarda a humanidade com base em suas escolhas.</p>
+        <h1>🔮 O Futuro da IA</h1>
         
-        <div id="quiz">
-            <!-- As perguntas serão inseridas aqui pelo JavaScript -->
+        <div id="quiz-screen">
+            <div class="progress-bar">
+                <div id="progress" style="width: 0%;"></div>
+            </div>
+            <p id="question-number">Pergunta 1 de 5</p>
+            <h2 id="question-text">Carregando pergunta...</h2>
+            <div id="options-container" class="options-grid"></div>
         </div>
-        
-        <button id="next-btn" class="btn hidden">Próxima Pergunta</button>
-        
-        <div id="result" class="result-container hidden">
-            <h2>Seu Futuro Predito:</h2>
+
+        <div id="result-screen" class="hidden">
+            <h2>Seu veredito sobre o futuro:</h2>
+            <div id="result-status" class="status-badge"></div>
             <p id="result-text"></p>
-            <button onclick="location.reload()" class="btn">Refazer Quiz</button>
+            <button onclick="restartQuiz()">Refazer Quiz</button>
         </div>
     </div>
-    <script src="main.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
